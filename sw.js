@@ -1,5 +1,5 @@
-const CACHE = 'loans-cours-shell-v7';
-const FILES = ['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./assets/logo.webp','./assets/icon-192.png','./assets/icon-512.png'];
+const CACHE = 'loans-cours-shell-v8';
+const FILES = ['./','./index.html','./styles.css?build=3','./app.js?build=3','./manifest.webmanifest','./assets/logo.webp','./assets/icon-192.png','./assets/icon-512.png'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))));
 self.addEventListener('activate', event => event.waitUntil(Promise.all([caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('loans-cours-shell-') && key !== CACHE).map(key => caches.delete(key)))),self.clients.claim()])));
 self.addEventListener('message', event => { if (event.data === 'ACTIVATE_UPDATE') self.skipWaiting(); });
