@@ -170,7 +170,7 @@
       case 'reorder-note': reorderNote(id,Number(btn.dataset.direction));closeModal();break;
       case 'delete-note': confirmDelete('Supprimer définitivement ce cours et ses fichiers ?',()=>{state.notes=state.notes.filter(n=>n.id!==id);if(modal.open)closeModal();navTo('courses')});break;
       case 'format-size-menu': {const menu=$('#format-size-menu');menu.hidden=!menu.hidden;btn.setAttribute('aria-expanded',String(!menu.hidden));break}
-      case 'format-normal': noteCommand('formatBlock','p');noteCommand('fontSize','3');closeSizeMenu();break;
+      case 'format-normal': noteCommand('formatBlock','p');noteCommand('removeFormat');closeSizeMenu();break;
       case 'format-title': noteCommand('formatBlock','h2');closeSizeMenu();break;
       case 'format-size': noteCommand('fontSize',btn.dataset.size);closeSizeMenu();break;
       case 'highlight-note': noteCommand('hiliteColor','#8a7441');closeSizeMenu();break;
